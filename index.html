@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Divya ❤️ Sahil Quiz</title>
+<title>For My Husband 💖</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
@@ -11,62 +11,98 @@
 body{
   margin:0;
   font-family:Poppins,sans-serif;
-  background:#ffccd5;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
   display:flex;
   justify-content:center;
   align-items:center;
-  min-height:100vh;
+  height:100vh;
+  overflow:hidden;
 }
 
 .container{
   background:#ffe0ea;
   width:90%;
-  max-width:500px;
+  max-width:430px;
   padding:30px;
   border-radius:25px;
   text-align:center;
   box-shadow:0 0 25px pink;
+  position:relative;
 }
 
 .hidden{display:none;}
 
-h2{
+h1,h2{
   color:#d6336c;
+}
+
+p{
+  color:#555;
+}
+
+.buttons{
+  margin-top:25px;
+  position:relative;
+  height:80px;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+  margin:6px;
+}
+
+.primary{
+  background:#ff4d6d;
+  color:white;
+}
+
+.secondary{
+  background:#4dabf7;
+  color:white;
+}
+
+.primary:hover{
+  transform:scale(1.15);
 }
 
 .option{
   background:white;
   padding:12px;
   border-radius:15px;
-  margin:10px 0;
-  cursor:pointer;
-  transition:0.3s;
+  margin:8px 0;
 }
 
-.option:hover{
-  background:#ffb3c6;
-  transform:scale(1.03);
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 4s linear infinite;
 }
 
-.final{
+@keyframes float{
+  to{transform:translateY(-300px);opacity:0;}
+}
+
+.letter{
   background:#fff0f5;
-  padding:20px;
+  padding:18px;
   border-radius:20px;
   font-style:italic;
 }
 
-button{
-  background:#ff4d6d;
-  color:white;
-  border:none;
-  padding:10px 22px;
-  border-radius:25px;
-  cursor:pointer;
-  margin-top:15px;
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear;
 }
 
-button:hover{
-  background:#ff1e4d;
+@keyframes fall{
+  to{transform:translateY(600px) rotate(360deg);}
 }
 
 </style>
@@ -74,135 +110,111 @@ button:hover{
 
 <body>
 
+<!-- Floating hearts -->
+<script>
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"%";
+  h.style.bottom="0";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},600);
+</script>
+
+
 <div class="container">
 
-<!-- Q1 -->
-<div id="q1">
-<h2>Who says “I love you” first? 💖</h2>
-<div class="option" onclick="next('q2')">You always 😘</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
+<!-- START -->
+<div id="start">
 
-<!-- Q2 -->
-<div id="q2" class="hidden">
-<h2>Who gets angry first? 😜</h2>
-<div class="option" onclick="next('q3')">You 😂</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- Q3 -->
-<div id="q3" class="hidden">
-<h2>Who melts first in fights? 😌</h2>
-<div class="option" onclick="next('q4')">Me 💖</div>
-<div class="option" onclick="wrong()">You</div>
-</div>
-
-<!-- Q4 -->
-<div id="q4" class="hidden">
-<h2>Who can’t stay without hugs? 🤗</h2>
-<div class="option" onclick="next('q5')">You 😍</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- Q5 -->
-<div id="q5" class="hidden">
-<h2>Who is more romantic in bed? 😏🔥</h2>
-<div class="option" onclick="next('q6')">Both 😍💖</div>
-<div class="option" onclick="wrong()">You</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- Q6 -->
-<div id="q6" class="hidden">
-<h2>Who initiates romance more? 😜</h2>
-<div class="option" onclick="wrong()">Me 😘</div>
-<div class="option" onclick="next('q7')">You 😍</div>
-</div>
-
-<!-- Q7 -->
-<div id="q7" class="hidden">
-<h2>Who gives best kisses? 💋</h2>
-<div class="option" onclick="next('q8')">You 💖</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- Q8 -->
-<div id="q8" class="hidden">
-<h2>Who can’t keep hands away? 🙈🔥</h2>
-<div class="option" onclick="next('q9')">You 😏</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- Q9 -->
-<div id="q9" class="hidden">
-<h2>Who misses cuddles most? 🥺</h2>
-<div class="option" onclick="next('q10')">Me 😘</div>
-<div class="option" onclick="wrong()">You</div>
-</div>
-
-<!-- Q10 -->
-<div id="q10" class="hidden">
-<h2>Who is addicted to whom? 😜</h2>
-<div class="option" onclick="next('q11')">You → Me 💕</div>
-<div class="option" onclick="wrong()">Me → You</div>
-</div>
-
-<!-- Q11 -->
-<div id="q11" class="hidden">
-<h2>Who steals blanket? 🛌😂</h2>
-<div class="option" onclick="next('q12')">Obviously Me 😆</div>
-<div class="option" onclick="wrong()">You</div>
-</div>
-
-<!-- Q12 -->
-<div id="q12" class="hidden">
-<h2>Who is more dramatic? 🎭</h2>
-<div class="option" onclick="next('q13')">You 😂</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- Q13 -->
-<div id="q13" class="hidden">
-<h2>Who wins arguments? 😌</h2>
-<div class="option" onclick="next('q14')">Me 💖</div>
-<div class="option" onclick="wrong()">You</div>
-</div>
-
-<!-- Q14 -->
-<div id="q14" class="hidden">
-<h2>Who is luckiest? 🍀</h2>
-<div class="option" onclick="next('final')">You (Married me 😘)</div>
-<div class="option" onclick="wrong()">Me</div>
-</div>
-
-<!-- FINAL -->
-<div id="final" class="hidden">
-
-<h2>Congratulations My Love 😍❤️</h2>
-
-<div class="final">
+<h1>Will You Be My Valentine? 🥺💖</h1>
 
 <p>
-You passed my heart test 💕<br><br>
+Hey My Love 😘<br>
+Choose wisely… your wife is watching 😜
+</p>
 
-✔ You are mine<br>
-✔ I am yours<br>
-✔ Forever & always 💍<br><br>
+<div class="buttons">
 
-Thank you for loving me, tolerating me 😜,<br>
-and choosing me every day 🥹💖<br><br>
+<button class="secondary" id="run" onmouseover="moveRun()">Yes 🙂</button>
 
-No return ❌<br>
-No exchange ❌<br>
-Only unlimited love 😘❤️<br><br>
+<button class="primary" onclick="next('love1')">
+Obviously Yes 😍<br>(No Other Option)
+</button>
 
-Your wife always,<br>
+</div>
+
+</div>
+
+
+<!-- WHY I LOVE YOU -->
+<div id="love1" class="hidden">
+
+<h2>Why I Love You 😍</h2>
+
+<div class="option">💖 You make me feel safe</div>
+<div class="option">😂 You make me laugh everyday</div>
+<div class="option">🤗 Your hugs are my home</div>
+<div class="option">🔥 You still give me butterflies</div>
+<div class="option">💍 You chose me forever</div>
+
+<button class="primary" onclick="next('celebrate')">Next 😘</button>
+
+</div>
+
+
+<!-- CELEBRATION -->
+<div id="celebrate" class="hidden">
+
+<h1>YAYYY BABY!!! 🎉😍</h1>
+
+<p>
+My Valentine 💕🥹<br><br>
+
+You are officially stuck with me 😜❤️<br>
+Lifetime love activated 💍✨
+</p>
+
+<button class="primary" onclick="confetti(); next('letter')">Next 💌</button>
+
+</div>
+
+
+<!-- LOVE LETTER -->
+<div id="letter" class="hidden">
+
+<h2>For My Mr. Husband 💍💖</h2>
+
+<div class="letter">
+
+<p>
+My Love ❤️,<br><br>
+
+From the day you entered my life,  
+everything became brighter 🌸  
+You are my best friend, my comfort,  
+my biggest blessing 🥹💖<br><br>
+
+Thank you for loving me,  
+understanding me,  
+and choosing me every day 😘<br><br>
+
+With you, I feel complete.  
+With you, I feel home 🏡💕<br><br>
+
+No matter where life takes us,  
+I promise to hold your hand forever 🤞💍<br><br>
+
+Your forever Valentine,<br>
+Your wife,<br>
 Divya 💕
 </p>
 
 </div>
 
-<button onclick="restart()">Play Again 😘</button>
+<button class="primary" onclick="restart()">Again 😘</button>
 
 </div>
 
@@ -211,19 +223,49 @@ Divya 💕
 
 <script>
 
+// Move fake YES
+function moveRun(){
+
+  const btn=document.getElementById("run");
+
+  btn.style.position="absolute";
+
+  btn.style.left=Math.random()*250+"px";
+  btn.style.top=Math.random()*50+"px";
+}
+
+
+// Show next slide
 function next(id){
+
   document.querySelectorAll('.container > div')
   .forEach(d=>d.classList.add('hidden'));
 
   document.getElementById(id).classList.remove('hidden');
 }
 
-function wrong(){
-  alert("Wrong answer 😜 Try again!");
+
+// Confetti
+function confetti(){
+
+  for(let i=0;i<40;i++){
+
+    const c=document.createElement("div");
+    c.className="confetti";
+
+    c.style.left=Math.random()*100+"%";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),3000);
+  }
 }
 
+
+// Restart
 function restart(){
-  next('q1');
+  next('start');
 }
 
 </script>
