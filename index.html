@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For My Husband 💖</title>
+<title>For My Forever Love 💖</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 
 body{
   margin:0;
   font-family:Poppins,sans-serif;
-  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  background:linear-gradient(135deg,#ff4d6d,#ff9a9e,#fad0c4);
   display:flex;
   justify-content:center;
   align-items:center;
@@ -19,14 +19,27 @@ body{
   overflow:hidden;
 }
 
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 5s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes float{
+  from{transform:translateY(0) scale(1);}
+  to{transform:translateY(-350px) scale(1.4);opacity:0;}
+}
+
 .container{
-  background:#ffe0ea;
+  background:rgba(255,255,255,0.9);
   width:90%;
-  max-width:430px;
+  max-width:440px;
   padding:30px;
-  border-radius:25px;
+  border-radius:30px;
   text-align:center;
-  box-shadow:0 0 25px pink;
+  box-shadow:0 0 35px rgba(255,77,109,0.6);
   position:relative;
 }
 
@@ -36,8 +49,15 @@ h1,h2{
   color:#d6336c;
 }
 
+.script{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  color:#ff4d6d;
+}
+
 p{
-  color:#555;
+  color:#444;
+  font-size:15px;
 }
 
 .buttons{
@@ -49,7 +69,7 @@ p{
 button{
   padding:12px 26px;
   border:none;
-  border-radius:25px;
+  border-radius:30px;
   font-size:15px;
   cursor:pointer;
   transition:0.3s;
@@ -59,11 +79,12 @@ button{
 .primary{
   background:#ff4d6d;
   color:white;
+  box-shadow:0 5px 15px rgba(255,77,109,0.5);
 }
 
 .secondary{
-  background:#4dabf7;
-  color:white;
+  background:#ffb3c6;
+  color:#d6336c;
 }
 
 .primary:hover{
@@ -71,27 +92,20 @@ button{
 }
 
 .option{
-  background:white;
+  background:#fff0f5;
   padding:12px;
   border-radius:15px;
   margin:8px 0;
-}
-
-.heart{
-  position:absolute;
-  font-size:20px;
-  animation:float 4s linear infinite;
-}
-
-@keyframes float{
-  to{transform:translateY(-300px);opacity:0;}
+  box-shadow:0 0 8px pink;
 }
 
 .letter{
-  background:#fff0f5;
-  padding:18px;
-  border-radius:20px;
+  background:linear-gradient(135deg,#fff0f5,#ffe6eb);
+  padding:22px;
+  border-radius:25px;
   font-style:italic;
+  box-shadow:0 0 15px pink;
+  line-height:1.6;
 }
 
 .confetti{
@@ -110,17 +124,17 @@ button{
 
 <body>
 
-<!-- Floating hearts -->
+<!-- Floating Hearts -->
 <script>
 setInterval(()=>{
   const h=document.createElement("div");
   h.className="heart";
-  h.innerHTML="💖";
+  h.innerHTML=["💖","💕","❤️","💘","💗"][Math.floor(Math.random()*5)];
   h.style.left=Math.random()*100+"%";
   h.style.bottom="0";
   document.body.appendChild(h);
-  setTimeout(()=>h.remove(),4000);
-},600);
+  setTimeout(()=>h.remove(),5000);
+},500);
 </script>
 
 
@@ -129,11 +143,13 @@ setInterval(()=>{
 <!-- START -->
 <div id="start">
 
-<h1>Will You Be My Valentine? 🥺💖</h1>
+<h1 class="script">My Love 💕</h1>
+
+<h2>Will You Be My Valentine? 🥺💖</h2>
 
 <p>
-Hey My Love 😘<br>
-Choose wisely… your wife is watching 😜
+Hey My Handsome Husband 😘<br>
+Choose wisely… your heart already belongs to me 😜❤️
 </p>
 
 <div class="buttons">
@@ -141,7 +157,7 @@ Choose wisely… your wife is watching 😜
 <button class="secondary" id="run" onmouseover="moveRun()">Yes 🙂</button>
 
 <button class="primary" onclick="next('love1')">
-Obviously Yes 😍<br>(No Other Option)
+Obviously Yes 😍<br>(Only You & Me Forever)
 </button>
 
 </div>
@@ -152,13 +168,13 @@ Obviously Yes 😍<br>(No Other Option)
 <!-- WHY I LOVE YOU -->
 <div id="love1" class="hidden">
 
-<h2>Why I Love You 😍</h2>
+<h2>Why I Love You 😍💞</h2>
 
-<div class="option">💖 You make me feel safe</div>
-<div class="option">😂 You make me laugh everyday</div>
-<div class="option">🤗 Your hugs are my home</div>
-<div class="option">🔥 You still give me butterflies</div>
-<div class="option">💍 You chose me forever</div>
+<div class="option">💖 You are my safest place</div>
+<div class="option">😂 You make my worst days better</div>
+<div class="option">🤗 Your hugs heal everything</div>
+<div class="option">🔥 You still make my heart race</div>
+<div class="option">💍 You chose me for life</div>
 
 <button class="primary" onclick="next('celebrate')">Next 😘</button>
 
@@ -168,13 +184,16 @@ Obviously Yes 😍<br>(No Other Option)
 <!-- CELEBRATION -->
 <div id="celebrate" class="hidden">
 
-<h1>YAYYY BABY!!! 🎉😍</h1>
+<h1 class="script">Yayyy My Valentine 💘</h1>
 
 <p>
-My Valentine 💕🥹<br><br>
+My Love 🥹💕<br><br>
 
-You are officially stuck with me 😜❤️<br>
-Lifetime love activated 💍✨
+You are my today,  
+my tomorrow,  
+my forever 💍❤️<br><br>
+
+With you, life is magic ✨
 </p>
 
 <button class="primary" onclick="confetti(); next('letter')">Next 💌</button>
@@ -185,30 +204,33 @@ Lifetime love activated 💍✨
 <!-- LOVE LETTER -->
 <div id="letter" class="hidden">
 
-<h2>For My Mr. Husband 💍💖</h2>
+<h2 class="script">For My Mr. Husband 💍💖</h2>
 
 <div class="letter">
 
 <p>
-My Love ❤️,<br><br>
+My Forever Love ❤️,<br><br>
 
-From the day you entered my life,  
-everything became brighter 🌸  
-You are my best friend, my comfort,  
-my biggest blessing 🥹💖<br><br>
+From the moment you held my hand,  
+I knew my heart was home 🤍✨  
+You are my smile on hard days,  
+my peace in chaos,  
+my safest dream 🥹💖<br><br>
 
-Thank you for loving me,  
-understanding me,  
-and choosing me every day 😘<br><br>
+Every laugh with you,  
+every hug from you,  
+every moment with you  
+is my favorite memory 😘💕<br><br>
 
-With you, I feel complete.  
-With you, I feel home 🏡💕<br><br>
+Thank you for loving me  
+in my good days and bad days,  
+for choosing me again and again 💍❤️<br><br>
 
-No matter where life takes us,  
-I promise to hold your hand forever 🤞💍<br><br>
+With you, I want all my tomorrows.  
+With you, I want forever 🤞💞<br><br>
 
-Your forever Valentine,<br>
-Your wife,<br>
+Yours. Always. Only. Forever.<br>
+Your Wife,<br>
 Divya 💕
 </p>
 
@@ -223,7 +245,7 @@ Divya 💕
 
 <script>
 
-// Move fake YES
+// Fake Yes Run
 function moveRun(){
 
   const btn=document.getElementById("run");
@@ -235,7 +257,7 @@ function moveRun(){
 }
 
 
-// Show next slide
+// Slide control
 function next(id){
 
   document.querySelectorAll('.container > div')
