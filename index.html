@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divya ❤️ Sahil Quiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:#ffccd5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  background:#ffe0ea;
+  width:90%;
+  max-width:500px;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 0 25px pink;
+}
+
+.hidden{display:none;}
+
+h2{
+  color:#d6336c;
+}
+
+.option{
+  background:white;
+  padding:12px;
+  border-radius:15px;
+  margin:10px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.option:hover{
+  background:#ffb3c6;
+  transform:scale(1.03);
+}
+
+.final{
+  background:#fff0f5;
+  padding:20px;
+  border-radius:20px;
+  font-style:italic;
+}
+
+button{
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  padding:10px 22px;
+  border-radius:25px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+button:hover{
+  background:#ff1e4d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Q1 -->
+<div id="q1">
+<h2>Who says “I love you” first? 💖</h2>
+<div class="option" onclick="next('q2')">You always 😘</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="hidden">
+<h2>Who gets angry first? 😜</h2>
+<div class="option" onclick="next('q3')">You 😂</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="hidden">
+<h2>Who melts first in fights? 😌</h2>
+<div class="option" onclick="next('q4')">Me 💖</div>
+<div class="option" onclick="wrong()">You</div>
+</div>
+
+<!-- Q4 -->
+<div id="q4" class="hidden">
+<h2>Who can’t stay without hugs? 🤗</h2>
+<div class="option" onclick="next('q5')">You 😍</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q5 -->
+<div id="q5" class="hidden">
+<h2>Who is more romantic in bed? 😏🔥</h2>
+<div class="option" onclick="next('q6')">Both 😍💖</div>
+<div class="option" onclick="wrong()">You</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q6 -->
+<div id="q6" class="hidden">
+<h2>Who initiates romance more? 😜</h2>
+<div class="option" onclick="wrong()">Me 😘</div>
+<div class="option" onclick="next('q7')">You 😍</div>
+</div>
+
+<!-- Q7 -->
+<div id="q7" class="hidden">
+<h2>Who gives best kisses? 💋</h2>
+<div class="option" onclick="next('q8')">You 💖</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q8 -->
+<div id="q8" class="hidden">
+<h2>Who can’t keep hands away? 🙈🔥</h2>
+<div class="option" onclick="next('q9')">You 😏</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q9 -->
+<div id="q9" class="hidden">
+<h2>Who misses cuddles most? 🥺</h2>
+<div class="option" onclick="next('q10')">Me 😘</div>
+<div class="option" onclick="wrong()">You</div>
+</div>
+
+<!-- Q10 -->
+<div id="q10" class="hidden">
+<h2>Who is addicted to whom? 😜</h2>
+<div class="option" onclick="next('q11')">You → Me 💕</div>
+<div class="option" onclick="wrong()">Me → You</div>
+</div>
+
+<!-- Q11 -->
+<div id="q11" class="hidden">
+<h2>Who steals blanket? 🛌😂</h2>
+<div class="option" onclick="next('q12')">Obviously Me 😆</div>
+<div class="option" onclick="wrong()">You</div>
+</div>
+
+<!-- Q12 -->
+<div id="q12" class="hidden">
+<h2>Who is more dramatic? 🎭</h2>
+<div class="option" onclick="next('q13')">You 😂</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- Q13 -->
+<div id="q13" class="hidden">
+<h2>Who wins arguments? 😌</h2>
+<div class="option" onclick="next('q14')">Me 💖</div>
+<div class="option" onclick="wrong()">You</div>
+</div>
+
+<!-- Q14 -->
+<div id="q14" class="hidden">
+<h2>Who is luckiest? 🍀</h2>
+<div class="option" onclick="next('final')">You (Married me 😘)</div>
+<div class="option" onclick="wrong()">Me</div>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+
+<h2>Congratulations My Love 😍❤️</h2>
+
+<div class="final">
+
+<p>
+You passed my heart test 💕<br><br>
+
+✔ You are mine<br>
+✔ I am yours<br>
+✔ Forever & always 💍<br><br>
+
+Thank you for loving me, tolerating me 😜,<br>
+and choosing me every day 🥹💖<br><br>
+
+No return ❌<br>
+No exchange ❌<br>
+Only unlimited love 😘❤️<br><br>
+
+Your wife always,<br>
+Divya 💕
+</p>
+
+</div>
+
+<button onclick="restart()">Play Again 😘</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function next(id){
+  document.querySelectorAll('.container > div')
+  .forEach(d=>d.classList.add('hidden'));
+
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function wrong(){
+  alert("Wrong answer 😜 Try again!");
+}
+
+function restart(){
+  next('q1');
+}
+
+</script>
+
+</body>
+</html>
